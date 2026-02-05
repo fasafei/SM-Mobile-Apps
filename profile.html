@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#060B1A">
+    <title>My Profile | Scuba Malaysia</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        primary: '#45B5AA',
+                        dark: '#060B1A',
+                        surface: '#F8FAFC',
+                        cardDark: '#1E293B'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .safe-pt {
+            padding-top: max(20px, env(safe-area-inset-top));
+        }
+
+        .safe-pb {
+            padding-bottom: max(20px, env(safe-area-inset-bottom));
+        }
+
+        .mesh-header {
+            background-color: #060B1A;
+            background-image:
+                radial-gradient(at 100% 0%, hsla(174, 61%, 37%, 0.25) 0, transparent 60%),
+                radial-gradient(at 0% 100%, hsla(210, 30%, 20%, 1) 0, transparent 50%);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-slate-900 font-sans h-[100dvh] flex flex-col relative overflow-hidden">
+
+    <header
+        class="mesh-header text-white h-[140px] rounded-b-[2.5rem] shadow-2xl relative z-10 shrink-0 flex flex-col justify-start pt-2">
+        <div class="px-6 safe-pt flex justify-between items-center w-full">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 bg-white/10 backdrop-blur rounded-xl flex items-center justify-center border border-white/10 shadow-lg">
+                    <img src="media/cropped-SM.png" alt="Logo" class="w-6 h-6 object-contain drop-shadow-md">
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold text-primary tracking-widest uppercase mb-0.5">Scuba Malaysia</p>
+                    <h1 class="text-lg font-extrabold leading-none text-white">My Profile</h1>
+                </div>
+            </div>
+            <button
+                class="w-10 h-10 bg-white/5 border border-white/10 rounded-full flex items-center justify-center relative active:scale-95 transition-transform hover:bg-white/10">
+                <i class="ph-bold ph-gear text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto hide-scroll pb-32 -mt-8 relative z-20 px-6">
+
+        <div
+            class="bg-white rounded-3xl p-6 shadow-lg shadow-black/5 border border-slate-100 mb-6 text-center relative overflow-hidden">
+            <div
+                class="absolute top-4 right-4 bg-blue-50 text-blue-500 text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1 border border-blue-100">
+                <i class="ph-fill ph-seal-check"></i> Verified
+            </div>
+
+            <div
+                class="w-24 h-24 mx-auto bg-slate-100 rounded-full p-1 border-2 border-dashed border-primary mb-4 relative">
+                <img src="media/ketua kampung.webp" class="w-full h-full rounded-full object-cover">
+                <button
+                    class="absolute bottom-0 right-0 w-7 h-7 bg-dark text-white rounded-full flex items-center justify-center shadow-md border-2 border-white hover:bg-primary transition-colors">
+                    <i class="ph-bold ph-camera text-xs"></i>
+                </button>
+            </div>
+
+            <h2 class="text-xl font-black text-dark">Ketua Kampung</h2>
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Rescue Diver • Member since 2024
+            </p>
+
+            <div class="flex justify-center gap-2">
+                <div class="bg-slate-50 px-4 py-2 rounded-xl border border-slate-100 min-w-[70px]">
+                    <span class="block text-lg font-black text-primary">42</span>
+                    <span class="block text-[10px] font-bold text-slate-400 uppercase">Dives</span>
+                </div>
+                <div class="bg-slate-50 px-4 py-2 rounded-xl border border-slate-100 min-w-[70px]">
+                    <span class="block text-lg font-black text-primary">28h</span>
+                    <span class="block text-[10px] font-bold text-slate-400 uppercase">Hours</span>
+                </div>
+                <div class="bg-slate-50 px-4 py-2 rounded-xl border border-slate-100 min-w-[70px]">
+                    <span class="block text-lg font-black text-primary">Lvl 3</span>
+                    <span class="block text-[10px] font-bold text-slate-400 uppercase">Rank</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+
+            <div class="space-y-3">
+                <div class="flex justify-between items-end px-1">
+                    <h3 class="text-xs font-extrabold text-dark uppercase tracking-widest">Licenses</h3>
+                </div>
+
+                <div
+                    class="bg-gradient-to-br from-slate-800 to-black rounded-2xl p-3 text-white relative shadow-lg overflow-hidden h-28 flex flex-col justify-between group">
+                    <img src="media/padi-logo.png"
+                        class="absolute -bottom-4 -right-4 w-20 opacity-10 rotate-12 grayscale brightness-200">
+                    <img src="media/padi-logo.png" class="h-4 w-auto object-contain brightness-0 invert self-start">
+                    <div>
+                        <h4 class="text-sm font-black leading-tight">Rescue Diver</h4>
+                        <p class="text-[10px] opacity-60 font-mono mt-1">#2305A88</p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-3 text-white relative shadow-md overflow-hidden h-28 flex flex-col justify-between opacity-90 group hover:opacity-100 transition-opacity">
+                    <img src="media/padi-logo.png"
+                        class="absolute -bottom-4 -right-4 w-20 opacity-10 rotate-12 grayscale brightness-200">
+                    <img src="media/padi-logo.png" class="h-4 w-auto object-contain brightness-0 invert self-start">
+                    <div>
+                        <h4 class="text-sm font-black leading-tight">Advanced Open Water</h4>
+                        <p class="text-[10px] opacity-60 font-mono mt-1">#2305A88</p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-gradient-to-br from-sky-500 to-blue-600 rounded-2xl p-3 text-white relative shadow-md overflow-hidden h-28 flex flex-col justify-between opacity-80 group hover:opacity-100 transition-opacity">
+                    <img src="media/padi-logo.png"
+                        class="absolute -bottom-4 -right-4 w-20 opacity-10 rotate-12 grayscale brightness-200">
+                    <img src="media/padi-logo.png" class="h-4 w-auto object-contain brightness-0 invert self-start">
+                    <div>
+                        <h4 class="text-sm font-black leading-tight">Open Water Diver</h4>
+                        <p class="text-[10px] opacity-60 font-mono mt-1">#2305A88</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <div class="flex justify-between items-end px-1">
+                    <h3 class="text-xs font-extrabold text-dark uppercase tracking-widest">Specialties</h3>
+                </div>
+
+                <div
+                    class="bg-white border border-slate-200 rounded-2xl p-3 text-slate-800 relative shadow-sm overflow-hidden h-28 flex flex-col justify-between">
+                    <i class="ph-duotone ph-anchor absolute -bottom-4 -right-4 text-6xl text-slate-100 rotate-12"></i>
+                    <div class="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center text-slate-600 mb-2">
+                        <i class="ph-fill ph-anchor"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-extrabold leading-tight">Wreck Diver</h4>
+                        <p class="text-[10px] text-slate-400 font-bold mt-1">PADI / 2025</p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white border border-slate-200 rounded-2xl p-3 text-slate-800 relative shadow-sm overflow-hidden h-28 flex flex-col justify-between">
+                    <i
+                        class="ph-duotone ph-arrow-down absolute -bottom-4 -right-4 text-6xl text-slate-100 rotate-12"></i>
+                    <div class="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center text-slate-600 mb-2">
+                        <i class="ph-fill ph-arrow-down"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-extrabold leading-tight">Deep Diver</h4>
+                        <p class="text-[10px] text-slate-400 font-bold mt-1">PADI / 2024</p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white border border-slate-200 rounded-2xl p-3 text-slate-800 relative shadow-sm overflow-hidden h-28 flex flex-col justify-between">
+                    <i class="ph-duotone ph-wrench absolute -bottom-4 -right-4 text-6xl text-slate-100 rotate-12"></i>
+                    <div class="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center text-slate-600 mb-2">
+                        <i class="ph-fill ph-wrench"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-extrabold leading-tight">Rig Specialty</h4>
+                        <p class="text-[10px] text-slate-400 font-bold mt-1">PADI / 2024</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden mb-6">
+            <a href="membership.html"
+                class="flex items-center gap-4 p-4 border-b border-slate-50 active:bg-slate-50 transition-colors group">
+                <div
+                    class="w-10 h-10 bg-amber-50 text-amber-500 rounded-xl flex items-center justify-center text-xl group-active:scale-95 transition-transform">
+                    <i class="ph-duotone ph-crown"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="text-sm font-bold text-dark">Membership</h4>
+                    <p class="text-[10px] font-bold text-slate-400">Manage your Scuba Squad status</p>
+                </div>
+                <i class="ph-bold ph-caret-right text-slate-300"></i>
+            </a>
+
+            <a href="market.html" class="flex items-center gap-4 p-4 active:bg-slate-50 transition-colors group">
+                <div
+                    class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center text-xl group-active:scale-95 transition-transform">
+                    <i class="ph-duotone ph-storefront"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="text-sm font-bold text-dark">My Listings</h4>
+                    <p class="text-[10px] font-bold text-slate-400">View your items for sale</p>
+                </div>
+                <i class="ph-bold ph-caret-right text-slate-300"></i>
+            </a>
+        </div>
+
+        <div class="text-center pb-6">
+            <button
+                class="text-xs font-bold text-red-500 uppercase tracking-widest hover:opacity-70 active:scale-95 transition-transform">Log
+                Out</button>
+            <p class="text-[10px] text-slate-300 mt-2 font-medium">App Version 1.0.4 (Beta)</p>
+        </div>
+
+    </main>
+
+    <nav
+        class="bg-white border-t border-slate-100 flex justify-around items-center h-[80px] safe-pb fixed bottom-0 w-full z-40">
+        <a href="app.html"
+            class="flex flex-col items-center gap-1 text-slate-400 hover:text-dark transition-colors group">
+            <i class="ph-bold ph-compass text-2xl group-hover:-translate-y-1 transition-transform"></i><span
+                class="text-[10px] font-bold">Explore</span>
+        </a>
+        <a href="logbook.html"
+            class="flex flex-col items-center gap-1 text-slate-400 hover:text-dark transition-colors group">
+            <i class="ph-bold ph-notebook text-2xl group-hover:-translate-y-1 transition-transform"></i><span
+                class="text-[10px] font-bold">Logbook</span>
+        </a>
+        <a href="market.html" class="flex flex-col items-center gap-1 text-primary">
+            <i class="ph-fill ph-storefront text-2xl"></i><span class="text-[10px] font-bold">Pasar</span>
+        </a>
+        <a href="profile.html"
+            class="flex flex-col items-center gap-1 text-slate-400 hover:text-dark transition-colors group">
+            <i class="ph-bold ph-user text-2xl group-hover:-translate-y-1 transition-transform"></i><span
+                class="text-[10px] font-bold">Profile</span>
+        </a>
+    </nav>
+</body>
+
+</html>

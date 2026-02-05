@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#060B1A">
+    <title>My Logbook | Scuba Malaysia</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        primary: '#45B5AA',
+                        dark: '#060B1A',
+                        surface: '#F8FAFC',
+                        cardDark: '#1E293B'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .safe-pt {
+            padding-top: max(20px, env(safe-area-inset-top));
+        }
+
+        .safe-pb {
+            padding-bottom: max(20px, env(safe-area-inset-bottom));
+        }
+
+        .mesh-header {
+            background-color: #060B1A;
+            background-image:
+                radial-gradient(at 100% 0%, hsla(174, 61%, 37%, 0.25) 0, transparent 60%),
+                radial-gradient(at 0% 100%, hsla(210, 30%, 20%, 1) 0, transparent 50%);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-slate-900 font-sans h-[100dvh] flex flex-col relative overflow-hidden">
+
+    <header
+        class="mesh-header text-white h-[140px] rounded-b-[2.5rem] shadow-2xl relative z-10 shrink-0 flex flex-col justify-start pt-2">
+        <div class="px-6 safe-pt flex justify-between items-center w-full">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 bg-white/10 backdrop-blur rounded-xl flex items-center justify-center border border-white/10 shadow-lg">
+                    <img src="media/cropped-SM.png" alt="Logo" class="w-6 h-6 object-contain">
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold text-primary tracking-widest uppercase mb-0.5">Scuba Malaysia</p>
+                    <h1 class="text-lg font-extrabold leading-none">My Logbook</h1>
+                </div>
+            </div>
+            <button class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/50 shadow-lg">
+                <img src="https://ui-avatars.com/api/?name=Diver+One&background=0D8ABC&color=fff" class="w-full h-full">
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto hide-scroll pb-32 -mt-10 relative z-20 px-6 pt-2">
+
+        <div class="grid grid-cols-3 gap-3 mb-8">
+            <div class="bg-cardDark p-4 rounded-2xl shadow-xl shadow-black/20 border border-white/5 text-center">
+                <div class="text-[10px] font-bold text-primary uppercase mb-1 tracking-wider">Total Dives</div>
+                <div class="text-2xl font-black text-white" id="totalDives">42</div>
+            </div>
+            <div class="bg-cardDark p-4 rounded-2xl shadow-xl shadow-black/20 border border-white/5 text-center">
+                <div class="text-[10px] font-bold text-slate-400 uppercase mb-1 tracking-wider">Max Depth</div>
+                <div class="text-2xl font-black text-white">32<span
+                        class="text-xs text-slate-400 font-medium ml-0.5">m</span></div>
+            </div>
+            <div class="bg-cardDark p-4 rounded-2xl shadow-xl shadow-black/20 border border-white/5 text-center">
+                <div class="text-[10px] font-bold text-slate-400 uppercase mb-1 tracking-wider">Bottom Time</div>
+                <div class="text-2xl font-black text-white">28<span
+                        class="text-xs text-slate-400 font-medium ml-0.5">h</span></div>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-end mb-4 px-1">
+            <h2 class="text-dark font-extrabold text-lg">Recent Dives</h2>
+            <button
+                class="text-primary text-[10px] font-bold uppercase tracking-widest hover:text-dark transition-colors">View
+                All</button>
+        </div>
+
+        <div id="logList" class="space-y-4">
+
+            <div
+                class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 relative group active:scale-[0.98] transition-transform">
+                <div class="flex gap-4">
+                    <div class="flex flex-col items-center gap-1">
+                        <div
+                            class="w-14 h-14 bg-dark text-white rounded-2xl flex flex-col items-center justify-center shadow-lg shadow-dark/20">
+                            <span class="text-[10px] font-bold uppercase text-slate-400">Feb</span>
+                            <span class="text-xl font-black">05</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start mb-1">
+                            <div>
+                                <h3 class="font-extrabold text-dark text-lg leading-tight">Batee Tokong</h3>
+                                <p class="text-xs font-bold text-slate-400 flex items-center gap-1"><i
+                                        class="ph-fill ph-map-pin text-primary"></i> Pulau Weh</p>
+                            </div>
+                            <span class="text-xl font-black text-slate-200">#42</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 mt-4">
+                            <div class="bg-slate-50 rounded-xl p-2 text-center"><i
+                                    class="ph-bold ph-arrow-down text-primary text-xs mb-1 block"></i><span
+                                    class="block text-xs font-bold text-dark">24.5m</span></div>
+                            <div class="bg-slate-50 rounded-xl p-2 text-center"><i
+                                    class="ph-bold ph-clock text-primary text-xs mb-1 block"></i><span
+                                    class="block text-xs font-bold text-dark">48m</span></div>
+                            <div class="bg-slate-50 rounded-xl p-2 text-center"><i
+                                    class="ph-bold ph-thermometer text-primary text-xs mb-1 block"></i><span
+                                    class="block text-xs font-bold text-dark">29°C</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 relative group active:scale-[0.98] transition-transform">
+                <div class="flex gap-4">
+                    <div class="flex flex-col items-center gap-1">
+                        <div
+                            class="w-14 h-14 bg-white border border-slate-200 text-slate-400 rounded-2xl flex flex-col items-center justify-center">
+                            <span class="text-[10px] font-bold uppercase">Jan</span>
+                            <span class="text-xl font-black text-slate-600">18</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start mb-1">
+                            <div>
+                                <h3 class="font-extrabold text-dark text-lg leading-tight">Tokong Laut</h3>
+                                <p class="text-xs font-bold text-slate-400 flex items-center gap-1"><i
+                                        class="ph-fill ph-map-pin text-primary"></i> Tenggol</p>
+                            </div>
+                            <span class="text-xl font-black text-slate-200">#41</span>
+                        </div>
+                        <div class="flex gap-3 mt-3">
+                            <span
+                                class="text-[10px] font-bold text-slate-500 bg-slate-50 px-2 py-1 rounded border border-slate-100"><i
+                                    class="ph-bold ph-clock mr-1"></i> 52m</span>
+                            <span
+                                class="text-[10px] font-bold text-slate-500 bg-slate-50 px-2 py-1 rounded border border-slate-100"><i
+                                    class="ph-bold ph-arrow-down mr-1"></i> 18.2m</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 relative group active:scale-[0.98] transition-transform">
+                <div class="flex gap-4">
+                    <div class="flex flex-col items-center gap-1">
+                        <div
+                            class="w-14 h-14 bg-white border border-slate-200 text-slate-400 rounded-2xl flex flex-col items-center justify-center">
+                            <span class="text-[10px] font-bold uppercase">Dec</span>
+                            <span class="text-xl font-black text-slate-600">12</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start mb-1">
+                            <div>
+                                <h3 class="font-extrabold text-dark text-lg leading-tight">Soyak Wreck</h3>
+                                <p class="text-xs font-bold text-slate-400 flex items-center gap-1"><i
+                                        class="ph-fill ph-map-pin text-primary"></i> Tioman</p>
+                            </div>
+                            <span class="text-xl font-black text-slate-200">#40</span>
+                        </div>
+                        <div class="flex gap-3 mt-3">
+                            <span
+                                class="text-[10px] font-bold text-slate-500 bg-slate-50 px-2 py-1 rounded border border-slate-100"><i
+                                    class="ph-bold ph-clock mr-1"></i> 44m</span>
+                            <span
+                                class="text-[10px] font-bold text-slate-500 bg-slate-50 px-2 py-1 rounded border border-slate-100"><i
+                                    class="ph-bold ph-arrow-down mr-1"></i> 22.8m</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="absolute bottom-24 right-6 z-30">
+        <button onclick="openLogger()"
+            class="w-14 h-14 bg-primary text-white rounded-full shadow-xl shadow-primary/40 flex items-center justify-center hover:scale-105 active:scale-95 transition-all ring-4 ring-white">
+            <i class="ph-bold ph-plus text-2xl"></i>
+        </button>
+    </div>
+
+    <div id="loggerModal"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col justify-end">
+        <div class="bg-white rounded-t-[2.5rem] h-[85vh] w-full transform translate-y-full transition-transform duration-300 flex flex-col shadow-2xl"
+            id="loggerCard">
+            <div class="w-full flex justify-center pt-4 pb-2" onclick="closeLogger()">
+                <div class="w-12 h-1.5 bg-slate-200 rounded-full"></div>
+            </div>
+
+            <div class="px-8 pb-4 border-b border-slate-100 flex justify-between items-center">
+                <h2 class="text-xl font-extrabold text-dark">Log New Dive</h2>
+                <button onclick="closeLogger()"
+                    class="w-8 h-8 bg-slate-50 text-slate-400 rounded-full flex items-center justify-center hover:bg-slate-100"><i
+                        class="ph-bold ph-x"></i></button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-8 space-y-6">
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Dive
+                        Site</label>
+                    <div class="relative">
+                        <i class="ph-fill ph-fish-simple absolute left-4 top-4 text-slate-400 text-lg"></i>
+                        <input type="text" id="inputSite" placeholder="e.g. Tokong Laut"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-4 pl-12 pr-4 font-bold text-dark outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label
+                        class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Location</label>
+                    <div class="relative">
+                        <i class="ph-fill ph-map-pin absolute left-4 top-4 text-slate-400 text-lg"></i>
+                        <input type="text" id="inputLoc" placeholder="e.g. Tenggol"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-4 pl-12 pr-4 font-bold text-dark outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label
+                            class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Depth
+                            (m)</label>
+                        <input type="number" id="inputDepth" placeholder="0.0"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 font-bold text-dark outline-none focus:border-primary text-center">
+                    </div>
+                    <div>
+                        <label
+                            class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Time
+                            (min)</label>
+                        <input type="number" id="inputTime" placeholder="0"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 font-bold text-dark outline-none focus:border-primary text-center">
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-slate-100 safe-pb">
+                <button onclick="saveLog()"
+                    class="w-full bg-primary text-white py-4 rounded-2xl font-bold uppercase tracking-widest shadow-xl shadow-primary/20 active:scale-95 transition-all">Save
+                    Log Entry</button>
+            </div>
+        </div>
+    </div>
+
+    <nav
+        class="bg-white border-t border-slate-100 flex justify-around items-center h-[80px] safe-pb fixed bottom-0 w-full z-40">
+        <a href="app.html"
+            class="flex flex-col items-center gap-1 text-slate-400 hover:text-dark transition-colors group">
+            <i class="ph-bold ph-compass text-2xl group-hover:-translate-y-1 transition-transform"></i><span
+                class="text-[10px] font-bold">Explore</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-primary">
+            <i class="ph-fill ph-notebook text-2xl"></i><span class="text-[10px] font-bold">Logbook</span>
+        </a>
+        <a href="market.html"
+            class="flex flex-col items-center gap-1 text-slate-400 hover:text-dark transition-colors group">
+            <i class="ph-bold ph-storefront text-2xl group-hover:-translate-y-1 transition-transform"></i><span
+                class="text-[10px] font-bold">Pasar</span>
+        </a>
+        <a href="profile.html"
+            class="flex flex-col items-center gap-1 text-slate-400 hover:text-dark transition-colors group">
+            <i class="ph-bold ph-user text-2xl group-hover:-translate-y-1 transition-transform"></i><span
+                class="text-[10px] font-bold">Profile</span>
+        </a>
+    </nav>
+
+    <script>
+        const modal = document.getElementById('loggerModal');
+        const card = document.getElementById('loggerCard');
+        let currentDiveCount = 42;
+
+        function openLogger() {
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => { card.classList.remove('translate-y-full'); }, 10);
+        }
+
+        function closeLogger() {
+            card.classList.add('translate-y-full');
+            setTimeout(() => { modal.classList.add('opacity-0', 'pointer-events-none'); }, 300);
+        }
+
+        function saveLog() {
+            const site = document.getElementById('inputSite').value || 'Unknown Site';
+            const loc = document.getElementById('inputLoc').value || 'Malaysia';
+            const depth = document.getElementById('inputDepth').value || '-';
+            const time = document.getElementById('inputTime').value || '-';
+
+            currentDiveCount++;
+            document.getElementById('totalDives').innerText = currentDiveCount;
+
+            const date = new Date();
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            const month = months[date.getMonth()];
+            const day = String(date.getDate()).padStart(2, '0');
+
+            const newCard = `
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 relative group active:scale-[0.98] transition-transform animate-fade-in">
+                <div class="flex gap-4">
+                    <div class="flex flex-col items-center gap-1">
+                        <div class="w-14 h-14 bg-white border border-slate-200 text-slate-400 rounded-2xl flex flex-col items-center justify-center">
+                            <span class="text-[10px] font-bold uppercase">${month}</span>
+                            <span class="text-xl font-black text-slate-600">${day}</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start mb-1">
+                            <div>
+                                <h3 class="font-extrabold text-dark text-lg leading-tight">${site}</h3>
+                                <p class="text-xs font-bold text-slate-400 flex items-center gap-1"><i class="ph-fill ph-map-pin text-primary"></i> ${loc}</p>
+                            </div>
+                            <span class="text-xl font-black text-slate-200">#${currentDiveCount}</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 mt-4">
+                            <div class="bg-slate-50 rounded-xl p-2 text-center"><i class="ph-bold ph-arrow-down text-primary text-xs mb-1 block"></i><span class="block text-xs font-bold text-dark">${depth}m</span></div>
+                            <div class="bg-slate-50 rounded-xl p-2 text-center"><i class="ph-bold ph-clock text-primary text-xs mb-1 block"></i><span class="block text-xs font-bold text-dark">${time}m</span></div>
+                            <div class="bg-slate-50 rounded-xl p-2 text-center"><i class="ph-bold ph-thermometer text-primary text-xs mb-1 block"></i><span class="block text-xs font-bold text-dark">29°C</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+
+            document.getElementById('logList').insertAdjacentHTML('afterbegin', newCard);
+            document.getElementById('inputSite').value = '';
+            document.getElementById('inputLoc').value = '';
+            document.getElementById('inputDepth').value = '';
+            document.getElementById('inputTime').value = '';
+            closeLogger();
+        }
+    </script>
+</body>
+
+</html>
